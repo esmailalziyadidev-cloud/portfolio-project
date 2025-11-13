@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name | Web Developer Portfolio</title>
+    <!-- Google Fonts (Tajawal for Arabic, Poppins for English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- إضافة Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Your Name</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- قسم الرئيسية -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Hello, I'm <span>Your Name</span></h1>
+                <h2>Full-Stack Web Developer</h2>
+                <p>I design and develop beautiful, responsive, and interactive websites and web applications.</p>
+                <a href="#contact" class="btn">Contact Me</a>
+            </div>
+        </section>
+        
+        <!-- قسم المشاريع -->
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2>My Projects</h2>
+                <div class="project-filters">
+                    <button class="project-filter active" data-filter="all">All</button>
+                    <button class="project-filter" data-filter="web">Web Dev</button>
+                    <button class="project-filter" data-filter="mobile">Mobile Apps</button>
+                    <button class="project-filter" data-filter="design">UI/UX Design</button>
+                </div>
+                <div class="projects-grid">
+                    <!-- مشروع 1 -->
+                    <div class="project-card web">
+                        <img src="images/project1.jpg" alt="مشروع 1">
+                        <h3>E-commerce Website</h3>
+                        <p>Developed a full-featured e-commerce site using React and Node.js.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn">Preview</a>
+                            <a href="#" class="btn">Code</a>
+                        </div>
+                    </div>
+                    <!-- مشروع 2 -->
+                    <div class="project-card mobile">
+                        <img src="images/project2.jpg" alt="مشروع 2">
+                        <h3>Mobile App</h3>
+                        <p>A cross-platform mobile application built with React Native.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn">Preview</a>
+                            <a href="#" class="btn">Code</a>
+                        </div>
+                    </div>
+                    <!-- مشروع 3 -->
+                    <div class="project-card design">
+                        <img src="images/project3.jpg" alt="مشروع 3">
+                        <h3>UI/UX Design</h3>
+                        <p>Designed a modern user interface for a task management application.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn">Preview</a>
+                            <a href="#" class="btn">Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Skills Section -->
+        <section id="skills" class="skills">
+            <div class="container">
+                <h2>My Skills</h2>
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <h3>تطوير الواجهة الأمامية</h3>
+                        <div class="skill-progress" data-progress="90">
+                            <div class="skill-info">
+                                <span>HTML5/CSS3</span>
+                                <span class="progress-counter">0%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-progress" data-progress="85">
+                            <div class="skill-info">
+                                <span>JavaScript</span>
+                                <span class="progress-counter">0%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-progress" data-progress="80">
+                            <div class="skill-info">
+                                <span>React</span>
+                                <span class="progress-counter">0%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>تطوير الخلفية</h3>
+                        <div class="skill-progress" data-progress="75">
+                            <div class="skill-info">
+                                <span>Node.js</span>
+                                <span class="progress-counter">0%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-progress" data-progress="70">
+                            <div class="skill-info">
+                                <span>Express</span>
+                                <span class="progress-counter">0%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-progress" data-progress="80">
+                            <div class="skill-info">
+                                <span>MongoDB</span>
+                                <span class="progress-counter">0%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم الشهادات -->
+        <section id="certificates" class="certificates">
+            <div class="container">
+                <h2>Certificates & Courses</h2>
+                <div class="certificates-container">
+                    <div class="certificate-card">
+                        <h3>Full-Stack Web Development Certificate</h3>
+                        <div class="date">2023</div>
+                        <p>A brief description of the certificate and the skills acquired.</p>
+                    </div>
+                    <div class="certificate-card">
+                        <h3>Advanced JavaScript Course</h3>
+                        <div class="date">2022</div>
+                        <p>A brief description of the course and the skills acquired.</p>
+                    </div>
+                    <div class="certificate-card">
+                        <h3>React.js Certificate</h3>
+                        <div class="date">2021</div>
+                        <p>A brief description of the certificate and the skills acquired.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم الاتصال -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contact Me</h2>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 All rights reserved</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-behance"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

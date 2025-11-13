@@ -1,0 +1,908 @@
+/*
+* TABLE OF CONTENTS
+* 1.  Root Variables
+* 2.  Base & Reset
+* 3.  Header & Navigation
+* 4.  Hero Section
+* 5.  General Sections & Buttons
+* 6.  Projects Section
+* 7.  Skills Section
+* 8.  Certificates Section
+* 9.  Contact Section
+* 10. Footer
+* 11. Animations & Effects
+* 12. Dark Mode
+* 13. Responsive Design
+*/
+
+/* ==========================================================================
+   1. Root Variables
+   ========================================================================== */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --background-light: #f8f9fa;
+    --background-dark: #1a1a1a;
+    --text-light: #f0f0f0;
+    --text-dark: #333;
+    --card-bg-light: #fff;
+    --card-bg-dark: #2a2a2a;
+    --header-height: 80px;
+}
+
+/* ==========================================================================
+   2. Base & Reset
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Tajawal', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+}
+
+/* حاوية المحتوى الرئيسية لضمان التوسيط والهوامش */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   3. Header & Navigation
+   ========================================================================== */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* تنسيق القائمة عند التمرير لأسفل */
+header.scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: var(--header-height);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease-out;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   4. Hero Section
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(41, 128, 185, 0.9), rgba(44, 62, 80, 0.9)), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* طبقة لونية داكنة فوق صورة الخلفية لزيادة وضوح النص */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero h1 span {
+    color: var(--primary-color);
+    position: relative;
+    display: inline-block;
+}
+
+/* تأثير خط يظهر تحت الاسم عند مرور الفأرة */
+.hero h1 span::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    bottom: 0;
+    left: 0;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.5s ease-out;
+}
+
+.hero h1 span:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+.hero h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #ecf0f1;
+    animation: fadeInUp 1s ease-out 0.3s;
+    animation-fill-mode: both;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+    animation: fadeInUp 1s ease-out 0.6s;
+    animation-fill-mode: both;
+}
+
+.hero .btn {
+    animation: fadeInUp 1s ease-out 0.9s;
+    animation-fill-mode: both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   5. General Sections & Buttons
+   ========================================================================== */
+section {
+    opacity: 0; /* Initially hidden for scroll animation */
+    padding: 80px 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+/* تصميم الأزرار الرئيسي */
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    border: 2px solid var(--primary-color);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+    z-index: -1;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4);
+}
+
+.btn:hover::before {
+    width: 100%;
+}
+
+/* تصميم الزر الثانوي (المفرغ) */
+.btn.outline {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+.btn.outline:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/* ==========================================================================
+   6. Projects Section
+   ========================================================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background-color: var(--card-bg-light);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-card h3 {
+    padding: 20px 20px 10px;
+    font-size: 1.5rem;
+}
+
+.project-card p {
+    padding: 0 20px 20px;
+    color: #666;
+}
+
+.project-links {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px 20px;
+}
+
+/* فلاتر تصفية المشاريع */
+.project-filters {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.project-filter {
+    background: none;
+    border: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.project-filter.active,
+.project-filter:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/* ==========================================================================
+   7. Skills Section
+   ========================================================================== */
+.skills {
+    position: relative;
+    background-color: var(--card-bg-light);
+}
+.skills::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom left, transparent 49.5%, var(--card-bg-light) 50%);
+    transform: translateY(-100%);
+}
+
+/* حاوية المهارات بنظام الشبكة */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.skill-category {
+    background-color: var(--card-bg-light);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+    border-top: 5px solid var(--primary-color);
+}
+
+.skill-category:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.skill-category h3 {
+    margin-bottom: 25px;
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+/* خط زخرفي تحت عنوان فئة المهارة */
+.skill-category h3::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 3px;
+    background-color: var(--primary-color);
+    bottom: 0;
+}
+
+.skill-progress {
+    margin-bottom: 20px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.progress-counter {
+    color: var(--primary-color);
+}
+
+.progress-container {
+    width: 100%;
+    height: 10px;
+    background-color: #eee; /* تم توحيد اللون من التعريفات المكررة */
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    transition: width 1s ease-in-out;
+    position: relative;
+}
+
+/* تأثير خطوط مائلة متحركة على شريط التقدم لإعطاء إحساس بالحيوية */
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%,
+        transparent
+    );
+    background-size: 20px 20px;
+    animation: progressAnimation 1s linear infinite;
+}
+
+@keyframes progressAnimation {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 0; }
+}
+
+/* ==========================================================================
+   7. قسم الشهادات (Certificates Section)
+   ========================================================================== */
+.contact {
+    background-color: #fff;
+    position: relative;
+}
+
+/* شكل مائل في الأعلى للفصل بين الأقسام */
+.contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom left, transparent 49%, #fff 50%);
+    transform: translateY(-100%);
+}
+
+/* ==========================================================================
+   8. قسم الاتصال (Contact Section)
+   ========================================================================== */
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    align-items: center;
+}
+
+.contact-info {
+    padding: 20px;
+}
+
+.contact-info h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.contact-info p {
+    margin-bottom: 30px;
+    color: #7f8c8d;
+    line-height: 1.6;
+}
+
+.contact-method {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.contact-method i {
+    font-size: 1.5rem;
+    color: #3498db;
+    margin-left: 15px;
+}
+
+.contact-method div {
+    flex: 1;
+}
+
+.contact-method h4 {
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.contact-method p {
+    margin: 0;
+    color: #7f8c8d;
+}
+
+/* نموذج الاتصال */
+form {
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ecf0f1;
+    border-radius: 10px;
+    font-family: inherit;
+    transition: all 0.3s;
+    color: #2c3e50;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.2);
+}
+
+button[type="submit"] {
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.form-group.success input,
+.form-group.success textarea {
+    border-color: #2ecc71;
+}
+
+.form-group.error input,
+.form-group.error textarea {
+    border-color: #e74c3c;
+}
+
+.form-group .error-message {
+    color: #e74c3c;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   9. قسم الشهادات (Certificates Section)
+   ========================================================================== */
+.certificates {
+    background-color: #f9f9f9;
+}
+
+.certificates-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.certificate-card {
+    background-color: var(--card-bg-light);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    border-left: 5px solid var(--primary-color);
+}
+
+.certificate-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.certificate-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.certificate-card p {
+    color: #7f8c8d;
+    line-height: 1.6;
+}
+
+.certificate-card .date {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   9. Contact Section
+   ========================================================================== */
+form {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--card-bg-light);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ecf0f1;
+    border-radius: 10px;
+    font-family: inherit;
+    transition: all 0.3s;
+    color: var(--secondary-color);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.2);
+}
+
+button[type="submit"] {
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* ==========================================================================
+   10. Footer
+   ========================================================================== */
+footer {
+    background-color: #2d3e50;
+    color: #fff;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    color: #fff;
+    margin: 0 10px;
+    font-size: 1.5rem;
+}
+
+/* ==========================================================================
+   11. Animations & Effects
+   ========================================================================== */
+/* Fade-in animation for sections on scroll */
+.visible {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Hamburger menu bars animation */
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ==========================================================================
+   12. Dark Mode
+   ========================================================================== */
+.dark-mode-toggle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    color: #fff;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s;
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* الأنماط الأساسية عند تفعيل الوضع المظلم */
+.dark-mode {
+    background-color: var(--background-dark);
+    color: var(--text-light);
+}
+
+.dark-mode header {
+    background-color: #1f1f1f;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .logo,
+.dark-mode .nav-links a {
+    color: var(--text-light);
+}
+
+.dark-mode .nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.dark-mode .hero {
+    background-color: #1a1a1a;
+}
+
+/* تغيير خلفية البطاقات والنماذج */
+.dark-mode .project-card,
+.dark-mode .skill-category,
+.dark-mode form,
+.dark-mode .certificate-card,
+.dark-mode .skills,
+.dark-mode .contact {
+    background-color: var(--card-bg-dark);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* تغيير ألوان النصوص داخل البطاقات */
+.dark-mode .project-card h3,
+.dark-mode .skill-category h3,
+.dark-mode .certificate-card h3,
+.dark-mode label,
+.dark-mode .project-card p {
+    color: var(--text-light);
+}
+
+.dark-mode .certificate-card p,
+.dark-mode .skill-info span {
+    color: #ccc;
+}
+
+/* تغيير ألوان حقول الإدخال */
+.dark-mode input,
+.dark-mode textarea {
+    background-color: #333;
+    border-color: #444;
+    color: var(--text-light);
+}
+
+.dark-mode input:focus,
+.dark-mode textarea:focus {
+    border-color: var(--primary-color);
+}
+
+/* تغيير لون أزرار تصفية المشاريع */
+.dark-mode .project-filter {
+    color: var(--text-light);
+}
+
+.dark-mode .skills::before,
+.dark-mode .contact::before {
+    background: linear-gradient(to bottom left, transparent 49.5%, var(--card-bg-dark) 50%);
+}
+
+/* ==========================================================================
+   13. Responsive Design
+   ========================================================================== */
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: var(--header-height);
+        flex-direction: column;
+        background-color: var(--card-bg-light);
+        width: 100%;
+        height: calc(100vh - var(--header-height));
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding-top: 40px;
+    }
+
+    .dark-mode .nav-links {
+        background-color: var(--card-bg-dark);
+    }
+
+    .nav-links.active {
+        left: 0;
+    }
+
+    .nav-links li {
+        margin: 2.5rem 0;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .hamburger .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        -webkit-transition: all 0.3s ease-in-out;
+        transition: all 0.3s ease-in-out;
+        background-color: var(--text-dark);
+    }
+    .dark-mode .hamburger .bar {
+        background-color: var(--text-light);
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+    
+    section h2 {
+        font-size: 2rem;
+    }
+}
